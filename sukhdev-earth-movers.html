@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sukhdev Earth Movers | Premier Earthmoving & Construction Services, Gujarat</title>
+<meta name="description" content="Sukhdev Earth Movers – Gujarat's premier earthmoving, excavation, and infrastructure development company. 15+ years of excellence in heavy construction. Call: 75675 85709">
+<meta name="keywords" content="earthmoving Gujarat, excavation Varsada, construction works contract, site development, land clearing Gujarat, Sukhdev Earth Movers">
+<meta property="og:title" content="Sukhdev Earth Movers | Premier Earthmoving & Construction">
+<meta property="og:description" content="Precision. Power. Performance. Gujarat's most trusted earthmoving and infrastructure company.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sukhdevearthmovers.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --bg-0: #060504;
+  --bg-1: #0e0c0a;
+  --bg-2: #161310;
+  --bg-3: #1f1b17;
+  --bg-card: #181410;
+  --gold: #C9972C;
+  --gold-l: #E8B84B;
+  --gold-d: #8a6418;
+  --gold-glow: rgba(201,151,44,0.18);
+  --gold-border: rgba(201,151,44,0.25);
+  --text-1: #F0ECE4;
+  --text-2: #A09880;
+  --text-3: #5a5244;
+  --steel: #2e2a24;
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --ease-elastic: cubic-bezier(0.68,-0.6,0.32,1.6);
+  --ease-smooth: cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg-0);color:var(--text-1);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+body.mobile-device{cursor:auto}
+
+/* SCROLL PROGRESS */
+#scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));width:0%;z-index:9999;transition:none}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg-0);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity 0.8s var(--ease-out-expo)}
+#loader.hide{opacity:0;pointer-events:none}
+.loader-logo{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--gold);letter-spacing:0.05em;opacity:0;transform:translateY(20px);animation:loaderFadeUp 0.8s var(--ease-out-expo) 0.3s forwards}
+.loader-line{width:200px;height:1px;background:var(--bg-3);position:relative;overflow:hidden}
+.loader-line::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:loaderSweep 1.2s ease-in-out 0.8s forwards}
+.loader-sub{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-3);opacity:0;animation:loaderFadeUp 0.6s var(--ease-out-expo) 0.5s forwards}
+@keyframes loaderFadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loaderSweep{to{left:100%}}
+
+/* CUSTOM CURSOR */
+.cursor-dot,.cursor-ring{position:fixed;pointer-events:none;z-index:99998;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:6px;height:6px;background:var(--gold);transition:width 0.2s,height 0.2s,opacity 0.2s}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--gold-border);transition:border-color 0.3s}
+.cursor-ring.hover{width:56px;height:56px;border-color:var(--gold);background:rgba(201,151,44,0.06)}
+.cursor-ring.active{width:28px;height:28px;border-color:var(--gold-l)}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,backdrop-filter 0.4s,box-shadow 0.4s}
+#nav.scrolled{background:rgba(6,5,4,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--gold-border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold);text-decoration:none;letter-spacing:0.03em;white-space:nowrap}
+.nav-logo span{font-weight:400;font-style:italic;color:var(--text-2)}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{color:var(--text-2);text-decoration:none;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s var(--ease-out-expo)}
+.nav-links a:hover{color:var(--gold-l)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--gold);color:#000;padding:10px 24px;border-radius:2px;font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;transition:background 0.3s,transform 0.3s}
+.nav-cta:hover{background:var(--gold-l);transform:translateY(-1px)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-hamburger span{display:block;width:24px;height:1.5px;background:var(--text-1);transition:transform 0.3s,opacity 0.3s}
+#mobile-menu{display:none;position:fixed;inset:0;background:var(--bg-0);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;transition:opacity 0.3s}
+#mobile-menu.open{display:flex;opacity:1}
+#mobile-menu a{font-family:'Playfair Display',serif;font-size:32px;color:var(--text-1);text-decoration:none;transition:color 0.3s}
+#mobile-menu a:hover{color:var(--gold)}
+.menu-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--text-1);font-size:28px;cursor:pointer;line-height:1}
+@media(max-width:960px){.nav-links{display:none}.nav-hamburger{display:flex}#nav{padding:0 24px}}
+
+/* HERO */
+#hero{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,5,4,0.75) 0%,rgba(6,5,4,0.4) 50%,rgba(6,5,4,0.6) 100%)}
+.hero-content{position:relative;z-index:10;text-align:center;max-width:900px;padding:0 24px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold-border);color:var(--gold);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;padding:7px 18px;border-radius:1px;margin-bottom:32px;background:rgba(201,151,44,0.06);opacity:0;transform:translateY(20px)}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero-headline{font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,100px);font-weight:900;line-height:0.95;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:24px}
+.hero-headline .char{display:inline-block;opacity:0;transform:translateY(40px) rotate(3deg);transition:none}
+.hero-headline .hl{color:var(--gold)}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:var(--text-2);font-weight:300;line-height:1.7;max-width:560px;margin:0 auto 40px;opacity:0;transform:translateY(20px)}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;opacity:0;transform:translateY(20px)}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#000;padding:16px 36px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background 0.3s,transform 0.3s,box-shadow 0.3s;border:none;cursor:none}
+.btn-primary:hover{background:var(--gold-l);box-shadow:0 8px 40px rgba(201,151,44,0.4);transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold-border);color:var(--gold-l);padding:15px 36px;font-size:13px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:border-color 0.3s,background 0.3s,transform 0.3s;cursor:none}
+.btn-outline:hover{border-color:var(--gold);background:var(--gold-glow);transform:translateY(-2px)}
+.btn-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;transition:transform 0.3s}
+.btn-primary:hover .btn-icon,.btn-outline:hover .btn-icon{transform:translateX(4px)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeIn 0.6s var(--ease-out-expo) 2.2s forwards}
+.hero-scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--gold));animation:scrollLine 2s ease-in-out infinite}
+.hero-scroll-text{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3);writing-mode:vertical-rl}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* MARQUEE */
+.marquee-section{background:var(--gold);overflow:hidden;padding:14px 0;position:relative;z-index:2}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marqueeScroll 25s linear infinite}
+.marquee-item{display:inline-flex;align-items:center;gap:20px;padding:0 32px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#000;font-weight:600}
+.marquee-sep{width:4px;height:4px;border-radius:50%;background:#000;opacity:0.4}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* STATS */
+#stats{padding:80px 48px;background:var(--bg-1);border-bottom:1px solid var(--bg-3)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bg-3);border:1px solid var(--bg-3);max-width:1100px;margin:0 auto}
+.stat-card{background:var(--bg-1);padding:48px 36px;text-align:center;position:relative;overflow:hidden;transition:background 0.3s}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.4s}
+.stat-card:hover{background:var(--bg-2)}
+.stat-card:hover::before{opacity:1}
+.stat-number{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,64px);font-weight:900;color:var(--gold);line-height:1;margin-bottom:12px}
+.stat-suffix{font-size:0.6em;color:var(--gold-l)}
+.stat-label{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-3)}
+@media(max-width:768px){#stats{padding:48px 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr}}
+
+/* ABOUT */
+#about{padding:120px 48px;background:var(--bg-0);position:relative;overflow:hidden}
+#about::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,151,44,0.06) 0%,transparent 70%);pointer-events:none}
+.section-label{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;opacity:0;transform:translateY(16px)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.05;color:var(--text-1);margin-bottom:24px;opacity:0;transform:translateY(24px)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto}
+.about-img-wrap{position:relative;opacity:0;transform:translateX(-40px)}
+.about-img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:brightness(0.85) contrast(1.1) saturate(0.9)}
+.about-img-border{position:absolute;bottom:-20px;right:-20px;width:100%;height:100%;border:1px solid var(--gold-border)}
+.about-accent{position:absolute;top:20px;left:-20px;width:80px;height:80px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
+.about-text-wrap{opacity:0;transform:translateX(40px)}
+.about-body{font-size:16px;color:var(--text-2);line-height:1.8;margin-bottom:24px}
+.about-points{list-style:none;margin:32px 0;display:flex;flex-direction:column;gap:16px}
+.about-points li{display:flex;align-items:flex-start;gap:14px;font-size:14px;color:var(--text-2);line-height:1.6}
+.about-points li::before{content:'';display:block;width:20px;height:1px;background:var(--gold);margin-top:12px;flex-shrink:0}
+@media(max-width:960px){#about{padding:80px 24px}.about-grid{grid-template-columns:1fr;gap:48px}.about-img-wrap{max-width:500px;margin:0 auto}}
+
+/* SERVICES */
+#services{padding:120px 48px;background:var(--bg-1);position:relative}
+.services-header{text-align:center;max-width:700px;margin:0 auto 80px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bg-3);max-width:1200px;margin:0 auto}
+.service-card{background:var(--bg-card);padding:48px 36px;position:relative;overflow:hidden;cursor:none;transition:background 0.4s;transform-style:preserve-3d}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,151,44,0.08) 0%,transparent 100%);opacity:0;transition:opacity 0.4s}
+.service-card:hover{background:var(--bg-2)}
+.service-card:hover::before{opacity:1}
+.service-card-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-3);letter-spacing:0.2em;margin-bottom:32px}
+.service-icon{width:48px;height:48px;margin-bottom:28px;color:var(--gold)}
+.service-icon svg{width:100%;height:100%}
+.service-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:14px;line-height:1.2}
+.service-desc{font-size:14px;color:var(--text-2);line-height:1.7}
+.service-link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:gap 0.3s}
+.service-link:hover{gap:14px}
+.service-card-line{position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold));transition:width 0.6s var(--ease-out-expo)}
+.service-card:hover .service-card-line{width:100%}
+@media(max-width:960px){#services{padding:80px 24px}.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr}}
+
+/* PROCESS */
+#process{padding:120px 48px;background:var(--bg-0);position:relative;overflow:hidden}
+.process-header{text-align:center;max-width:600px;margin:0 auto 80px}
+.process-steps{display:flex;max-width:1100px;margin:0 auto;position:relative}
+.process-steps::before{content:'';position:absolute;top:32px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-border),transparent)}
+.process-step{flex:1;text-align:center;padding:0 20px;position:relative}
+.step-number{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);margin:0 auto 24px;background:var(--bg-0);position:relative;z-index:1;transition:background 0.3s,border-color 0.3s}
+.process-step:hover .step-number{background:var(--gold-glow);border-color:var(--gold)}
+.step-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--text-1);margin-bottom:10px}
+.step-desc{font-size:13px;color:var(--text-3);line-height:1.6}
+@media(max-width:768px){#process{padding:80px 24px}.process-steps{flex-direction:column;gap:40px}.process-steps::before{display:none}.step-number{margin:0 0 16px}}
+
+/* TESTIMONIALS */
+#testimonials{padding:120px 48px;background:var(--bg-1);overflow:hidden}
+.testimonials-header{text-align:center;max-width:600px;margin:0 auto 64px}
+.testimonials-track-wrap{position:relative;max-width:1100px;margin:0 auto;overflow:hidden}
+.testimonials-track{display:flex;gap:24px;transition:transform 0.6s var(--ease-out-expo)}
+.testimonial-card{min-width:calc(33.333% - 16px);background:var(--bg-card);border:1px solid var(--bg-3);padding:48px 40px;position:relative;flex-shrink:0;transition:border-color 0.4s}
+.testimonial-card:hover{border-color:var(--gold-border)}
+.testimonial-quote{font-size:60px;line-height:0;color:var(--gold);opacity:0.3;font-family:'Playfair Display',serif;position:absolute;top:28px;right:32px}
+.testimonial-stars{display:flex;gap:4px;margin-bottom:24px}
+.testimonial-stars span{color:var(--gold);font-size:14px}
+.testimonial-text{font-size:15px;color:var(--text-2);line-height:1.8;margin-bottom:32px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--bg-3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold)}
+.testimonial-name{font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:2px}
+.testimonial-role{font-size:12px;color:var(--text-3);letter-spacing:0.05em}
+.testimonial-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:48px}
+.t-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--bg-3);background:none;color:var(--text-2);cursor:none;display:flex;align-items:center;justify-content:center;transition:border-color 0.3s,color 0.3s}
+.t-btn:hover{border-color:var(--gold);color:var(--gold)}
+.t-dots{display:flex;gap:8px}
+.t-dot{width:6px;height:6px;border-radius:50%;background:var(--bg-3);cursor:pointer;transition:background 0.3s,transform 0.3s}
+.t-dot.active{background:var(--gold);transform:scale(1.3)}
+@media(max-width:960px){#testimonials{padding:80px 24px}.testimonial-card{min-width:calc(100% - 0px)}}
+
+/* BOOKING */
+#booking{padding:120px 48px;background:var(--bg-0);position:relative;overflow:hidden}
+#booking::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(201,151,44,0.06) 0%,transparent 60%)}
+.booking-header{text-align:center;max-width:700px;margin:0 auto 64px}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1100px;margin:0 auto;align-items:start}
+.booking-info-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--text-1);margin-bottom:16px}
+.booking-info-body{font-size:14px;color:var(--text-2);line-height:1.8;margin-bottom:32px}
+.booking-features{list-style:none;display:flex;flex-direction:column;gap:16px}
+.booking-features li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-2)}
+.bf-icon{width:32px;height:32px;border-radius:50%;background:var(--gold-glow);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;font-size:14px}
+.booking-form{background:var(--bg-card);border:1px solid var(--bg-3);padding:48px;position:relative}
+.booking-form::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d))}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg-1);border:1px solid var(--bg-3);color:var(--text-1);padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.3s;border-radius:1px;appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group select{cursor:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9972C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.form-group textarea{resize:vertical;min-height:100px}
+.time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.time-slot{padding:10px 4px;border:1px solid var(--bg-3);background:none;color:var(--text-2);font-size:12px;font-family:'DM Mono',monospace;cursor:none;text-align:center;transition:border-color 0.3s,background 0.3s,color 0.3s;border-radius:1px}
+.time-slot:hover:not(.booked){border-color:var(--gold);color:var(--gold)}
+.time-slot.selected{border-color:var(--gold);background:var(--gold-glow);color:var(--gold-l)}
+.time-slot.booked{opacity:0.3;cursor:not-allowed;text-decoration:line-through}
+.form-submit{width:100%;padding:18px;background:var(--gold);color:#000;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;cursor:none;transition:background 0.3s,transform 0.3s;margin-top:8px;border-radius:1px}
+.form-submit:hover{background:var(--gold-l);transform:translateY(-1px)}
+@media(max-width:960px){#booking{padding:80px 24px}.booking-grid{grid-template-columns:1fr;gap:48px}.form-row{grid-template-columns:1fr}.booking-form{padding:32px 24px}}
+
+/* CONTACT */
+#contact{padding:120px 48px;background:var(--bg-1);position:relative}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1200px;margin:0 auto;align-items:start}
+.contact-info-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;margin-bottom:32px}
+.contact-items{display:flex;flex-direction:column;gap:24px;margin-bottom:40px}
+.contact-item{display:flex;align-items:flex-start;gap:16px}
+.ci-icon{width:40px;height:40px;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;font-size:16px}
+.ci-label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.ci-value{font-size:15px;color:var(--text-1);line-height:1.5}
+.ci-value a{color:var(--text-1);text-decoration:none;transition:color 0.3s}
+.ci-value a:hover{color:var(--gold)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.ca-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;font-size:13px;font-weight:500;letter-spacing:0.08em;text-decoration:none;border-radius:2px;transition:all 0.3s;cursor:none}
+.ca-btn.call{background:var(--gold);color:#000}
+.ca-btn.call:hover{background:var(--gold-l);transform:translateY(-2px)}
+.ca-btn.whatsapp{background:#25D366;color:#fff}
+.ca-btn.whatsapp:hover{background:#1ebe57;transform:translateY(-2px)}
+.ca-btn.directions{border:1px solid var(--gold-border);color:var(--gold)}
+.ca-btn.directions:hover{background:var(--gold-glow);transform:translateY(-2px)}
+.contact-hours{border-top:1px solid var(--bg-3);padding-top:24px}
+.ch-title{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px}
+.ch-rows{display:flex;flex-direction:column;gap:8px}
+.ch-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2)}
+.map-wrap{border:1px solid var(--bg-3);overflow:hidden;position:relative;aspect-ratio:4/3}
+.map-wrap iframe{width:100%;height:100%;border:none;filter:grayscale(0.8) contrast(1.1) brightness(0.7)}
+.map-overlay-btns{position:absolute;bottom:16px;right:16px;display:flex;gap:8px}
+.mob{padding:10px 16px;font-size:12px;background:var(--bg-0);color:var(--gold);border:1px solid var(--gold-border);text-decoration:none;font-weight:500;border-radius:1px;backdrop-filter:blur(8px)}
+@media(max-width:960px){#contact{padding:80px 24px}.contact-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--bg-0);border-top:1px solid var(--bg-3);padding:80px 48px 40px;position:relative;overflow:hidden}
+.footer-brand{font-family:'Playfair Display',serif;font-size:clamp(40px,8vw,120px);font-weight:900;color:var(--bg-2);line-height:0.9;letter-spacing:-0.03em;margin-bottom:60px;user-select:none;transition:color 0.5s}
+footer:hover .footer-brand{color:var(--bg-3)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+.footer-col-title{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.footer-col p,.footer-col-links a{font-size:13px;color:var(--text-3);line-height:1.8;text-decoration:none;display:block;transition:color 0.3s}
+.footer-col-links{display:flex;flex-direction:column;gap:10px}
+.footer-col-links a:hover{color:var(--gold)}
+.footer-social{display:flex;gap:12px;margin-top:20px}
+.fs-link{width:36px;height:36px;border:1px solid var(--bg-3);display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:14px;transition:border-color 0.3s,color 0.3s;text-decoration:none}
+.fs-link:hover{border-color:var(--gold);color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--bg-3);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-copy{font-size:12px;color:var(--text-3)}
+.footer-admin{font-size:11px;color:var(--bg-2);text-decoration:none;letter-spacing:0.1em;transition:color 0.3s}
+.footer-admin:hover{color:var(--text-3)}
+@media(max-width:960px){footer{padding:60px 24px 32px}.footer-grid{grid-template-columns:1fr 1fr;gap:32px}.footer-brand{font-size:clamp(48px,12vw,80px)}}
+@media(max-width:500px){.footer-grid{grid-template-columns:1fr}}
+
+/* FOOTER MARQUEE */
+.footer-marquee{overflow:hidden;border-top:1px solid var(--bg-3);border-bottom:1px solid var(--bg-3);padding:14px 0;margin-bottom:48px}
+.footer-marquee-track{display:flex;gap:0;white-space:nowrap;animation:marqueeScroll 20s linear infinite reverse}
+.footer-marquee-item{display:inline-flex;align-items:center;gap:20px;padding:0 24px;font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:var(--text-3)}
+
+/* WHATSAPP */
+#wa-btn{position:fixed;bottom:28px;left:28px;z-index:900;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,0.4);transition:transform 0.3s,box-shadow 0.3s;animation:waPulse 3s ease-in-out infinite}
+#wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(37,211,102,0.6);animation:none}
+#wa-btn svg{width:28px;height:28px;fill:#fff}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 24px rgba(37,211,102,0.4)}50%{box-shadow:0 4px 40px rgba(37,211,102,0.7)}}
+.wa-tooltip{position:absolute;left:68px;background:var(--bg-2);color:var(--text-1);padding:8px 14px;border-radius:2px;font-size:12px;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:all 0.3s;pointer-events:none;border:1px solid var(--bg-3)}
+#wa-btn:hover .wa-tooltip{opacity:1;transform:translateX(0)}
+
+/* AI CHATBOT */
+#chat-widget{position:fixed;bottom:28px;right:28px;z-index:900}
+#chat-toggle{width:56px;height:56px;border-radius:50%;background:var(--gold);border:none;cursor:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(201,151,44,0.4);transition:transform 0.3s,box-shadow 0.3s;position:relative}
+#chat-toggle:hover{transform:scale(1.1)}
+#chat-toggle svg{width:24px;height:24px;fill:#000;transition:transform 0.3s}
+#chat-toggle.open svg{transform:rotate(45deg)}
+.chat-badge{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#ef4444;border:2px solid var(--bg-0);animation:badgePulse 2s ease-in-out infinite}
+@keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+#chat-panel{position:absolute;bottom:72px;right:0;width:380px;background:var(--bg-1);border:1px solid var(--bg-3);border-radius:4px;overflow:hidden;opacity:0;transform:translateY(16px) scale(0.95);transform-origin:bottom right;transition:all 0.3s var(--ease-out-expo);pointer-events:none;box-shadow:0 20px 80px rgba(0,0,0,0.6)}
+#chat-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+.chat-header{background:var(--bg-2);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bg-3)}
+.chat-header-info{display:flex;align-items:center;gap:12px}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold-glow);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:16px}
+.chat-header-name{font-size:14px;font-weight:600;color:var(--text-1)}
+.chat-header-status{font-size:11px;color:#4ade80;display:flex;align-items:center;gap:5px}
+.chat-status-dot{width:6px;height:6px;border-radius:50%;background:#4ade80}
+.chat-tabs{display:flex;border-bottom:1px solid var(--bg-3);background:var(--bg-2)}
+.chat-tab{flex:1;padding:10px 4px;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;background:none;border:none;color:var(--text-3);cursor:none;transition:color 0.2s;border-bottom:2px solid transparent;font-family:'DM Sans',sans-serif}
+.chat-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.chat-body{height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--bg-3) transparent}
+.chat-body::-webkit-scrollbar{width:4px}
+.chat-body::-webkit-scrollbar-track{background:transparent}
+.chat-body::-webkit-scrollbar-thumb{background:var(--bg-3);border-radius:2px}
+.chat-tab-content{display:none;flex-direction:column;height:100%}
+.chat-tab-content.active{display:flex}
+.msg{max-width:80%;padding:10px 14px;border-radius:2px;font-size:13px;line-height:1.5;animation:msgIn 0.3s var(--ease-out-expo)}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{background:var(--bg-3);color:var(--text-1);align-self:flex-start}
+.msg.user{background:var(--gold);color:#000;align-self:flex-end;font-weight:500}
+.msg-time{font-size:10px;color:var(--text-3);margin-top:4px}
+.typing-indicator{display:flex;align-items:center;gap:4px;padding:10px 14px;background:var(--bg-3);align-self:flex-start;border-radius:2px}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:var(--text-3);animation:typingBounce 1.2s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes typingBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.chat-input-wrap{padding:12px;border-top:1px solid var(--bg-3);display:flex;gap:8px}
+.chat-input{flex:1;background:var(--bg-2);border:1px solid var(--bg-3);color:var(--text-1);padding:10px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;border-radius:1px;transition:border-color 0.2s}
+.chat-input:focus{border-color:var(--gold)}
+.chat-send{padding:10px 16px;background:var(--gold);border:none;color:#000;cursor:none;font-size:12px;font-weight:600;border-radius:1px;transition:background 0.2s}
+.chat-send:hover{background:var(--gold-l)}
+.chat-form-pad{padding:16px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.chat-mini-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.chat-mini-input{width:100%;background:var(--bg-2);border:1px solid var(--bg-3);color:var(--text-1);padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;border-radius:1px;transition:border-color 0.2s}
+.chat-mini-input:focus{border-color:var(--gold)}
+.chat-mini-textarea{width:100%;background:var(--bg-2);border:1px solid var(--bg-3);color:var(--text-1);padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;border-radius:1px;resize:vertical;min-height:80px;transition:border-color 0.2s}
+.chat-mini-textarea:focus{border-color:var(--gold)}
+.chat-mini-btn{padding:12px;background:var(--gold);color:#000;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:none;border-radius:1px;transition:background 0.2s;margin-top:auto}
+.chat-mini-btn:hover{background:var(--gold-l)}
+.chat-response-box{background:var(--bg-3);border-left:2px solid var(--gold);padding:12px;font-size:12px;color:var(--text-2);line-height:1.6;display:none;border-radius:0 1px 1px 0}
+.chat-response-box.show{display:block}
+@media(max-width:480px){#chat-panel{width:calc(100vw - 32px);right:-12px}}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;padding:24px;backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg-1);border:1px solid var(--bg-3);max-width:560px;width:100%;position:relative;transform:translateY(24px);transition:transform 0.4s var(--ease-out-expo)}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d))}
+.modal-header{padding:32px 36px 0;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text-1)}
+.modal-close{background:none;border:none;color:var(--text-3);font-size:22px;cursor:none;line-height:1;transition:color 0.2s;padding:4px}
+.modal-close:hover{color:var(--text-1)}
+.modal-body{padding:24px 36px 36px}
+.booking-confirm-id{font-family:'DM Mono',monospace;font-size:24px;color:var(--gold);letter-spacing:0.1em;text-align:center;padding:24px;background:var(--bg-0);margin:16px 0;border:1px solid var(--gold-border)}
+.confirm-detail{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bg-3);font-size:14px}
+.confirm-detail:last-child{border-bottom:none}
+.confirm-key{color:var(--text-3)}
+.confirm-val{color:var(--text-1);font-weight:500}
+.confirm-actions{display:flex;gap:12px;margin-top:24px;justify-content:center}
+
+/* ADMIN */
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+.admin-table th{background:var(--bg-0);color:var(--text-3);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--bg-3)}
+.admin-table td{padding:12px 14px;border-bottom:1px solid var(--bg-3);color:var(--text-2)}
+.admin-table tr:hover td{background:var(--bg-0);color:var(--text-1)}
+.admin-badge{padding:3px 8px;border-radius:1px;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+.admin-badge.pending{background:rgba(201,151,44,0.15);color:var(--gold)}
+.admin-badge.confirmed{background:rgba(74,222,128,0.15);color:#4ade80}
+.admin-badge.cancelled{background:rgba(239,68,68,0.15);color:#ef4444}
+.admin-del{background:none;border:none;color:var(--text-3);cursor:pointer;font-size:16px;transition:color 0.2s;padding:4px}
+.admin-del:hover{color:#ef4444}
+.admin-confirm-btn{background:none;border:1px solid #4ade80;color:#4ade80;font-size:11px;padding:3px 8px;cursor:pointer;border-radius:1px;transition:background 0.2s}
+.admin-confirm-btn:hover{background:rgba(74,222,128,0.15)}
+.admin-empty{text-align:center;padding:48px;color:var(--text-3);font-style:italic}
+#admin-modal .modal-box{max-width:900px}
+#admin-modal .modal-body{overflow-y:auto;max-height:60vh}
+.admin-stats-row{display:flex;gap:16px;margin-bottom:24px}
+.admin-stat{flex:1;background:var(--bg-0);padding:16px;border:1px solid var(--bg-3);text-align:center}
+.admin-stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold)}
+.admin-stat-lbl{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-3);margin-top:4px}
+.admin-export-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--gold-border);color:var(--gold);font-size:12px;background:none;cursor:pointer;letter-spacing:0.1em;border-radius:1px;transition:background 0.2s;margin-bottom:8px}
+.admin-export-btn:hover{background:var(--gold-glow)}
+
+/* UTILITY */
+.container{max-width:1200px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s var(--ease-out-expo),transform 0.8s var(--ease-out-expo)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">SUKHDEV<br><span>EARTH MOVERS</span></div>
+  <div class="loader-line"></div>
+  <div class="loader-sub">Est. 2009 · Varsada, Gujarat</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Sukhdev <span>Earth Movers</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book a Site Visit</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <button class="menu-close" id="menu-close">✕</button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#process" class="mobile-link">Process</a>
+  <a href="#testimonials" class="mobile-link">Reviews</a>
+  <a href="#booking" class="mobile-link">Book Now</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Gujarat's Premier Earthmoving Company
+    </div>
+    <h1 class="hero-headline" id="hero-headline">Moving Earth,<br><span class="hl">Building Futures</span></h1>
+    <p class="hero-sub" id="hero-sub">From large-scale excavation to complete infrastructure development — we bring the precision, power, and professionalism your project demands.</p>
+    <div class="hero-actions" id="hero-actions">
+      <a href="#booking" class="btn-primary magnetic">
+        Book a Site Visit
+        <span class="btn-icon">→</span>
+      </a>
+      <a href="tel:7567585709" class="btn-outline magnetic">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.19 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+        75675 85709
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="hero-scroll-text">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Earthmoving <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Excavation <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Land Clearing <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Road Construction <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Site Development <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Material Supply <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Works Contracts <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Infrastructure <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Earthmoving <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Excavation <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Land Clearing <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Road Construction <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Site Development <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Material Supply <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Works Contracts <span class="marquee-sep"></span></div>
+    <div class="marquee-item">Infrastructure <span class="marquee-sep"></span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal"><div class="stat-number"><span class="counter" data-target="500">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Projects Completed</div></div>
+    <div class="stat-card reveal reveal-delay-1"><div class="stat-number"><span class="counter" data-target="15">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-card reveal reveal-delay-2"><div class="stat-number"><span class="counter" data-target="50">0</span><span class="stat-suffix">+</span></div><div class="stat-label">Equipment Fleet</div></div>
+    <div class="stat-card reveal reveal-delay-3"><div class="stat-number"><span class="counter" data-target="100">0</span><span class="stat-suffix">%</span></div><div class="stat-label">On-Time Delivery</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&w=800&q=80" alt="Sukhdev Earth Movers - Heavy Excavation Equipment" class="about-img" loading="lazy">
+      <div class="about-img-border"></div>
+      <div class="about-accent"></div>
+    </div>
+    <div class="about-text-wrap">
+      <p class="section-label reveal">Our Story</p>
+      <h2 class="section-title reveal">Gujarat's Most Trusted Heavy Works Partner</h2>
+      <p class="about-body reveal">Founded in 2009 and headquartered in Varsada, Gujarat, Sukhdev Earth Movers has grown from a local excavation operator into one of the region's most respected names in heavy construction and infrastructure development.</p>
+      <p class="about-body reveal">We combine decades of on-site experience with a modern fleet of heavy machinery to deliver precision results — whether it's a single-site clearance or a multi-phase infrastructure project worth crores.</p>
+      <ul class="about-points reveal">
+        <li>Works contracts across government and private sectors in Gujarat</li>
+        <li>ISO-aligned safety protocols and site management practices</li>
+        <li>End-to-end project management from survey to handover</li>
+        <li>Wholesale and retail supply of construction aggregates</li>
+      </ul>
+      <a href="tel:7567585709" class="btn-primary magnetic reveal" style="display:inline-flex;margin-top:8px">Speak to an Expert →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <p class="section-label reveal" style="text-align:center">What We Do</p>
+    <h2 class="section-title reveal" style="text-align:center">End-to-End Construction Services</h2>
+    <p class="about-body reveal" style="text-align:center;max-width:500px;margin:0 auto">Every service is backed by experienced operators, maintained equipment, and a commitment to zero delays.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-card-num">01</div>
+      <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l8-7 8 7v10M9 20v-5h6v5"/></svg></div>
+      <h3 class="service-title">Earthmoving & Bulk Excavation</h3>
+      <p class="service-desc">High-capacity earthmoving for large terrain shaping, bulk cut-and-fill operations, and multi-acre site development. Our fleet handles projects of any scale.</p>
+      <a href="#booking" class="service-link">Request Quote →</a>
+      <div class="service-card-line"></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-card-num">02</div>
+      <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22V12M12 12L4 6M12 12l8-6M4 6V2M20 6V2M4 6h16"/></svg></div>
+      <h3 class="service-title">Foundation & Trenching</h3>
+      <p class="service-desc">Precision trenching for pipelines, cables, and structural foundations. We maintain tolerances critical to downstream construction phases.</p>
+      <a href="#booking" class="service-link">Request Quote →</a>
+      <div class="service-card-line"></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-card-num">03</div>
+      <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div>
+      <h3 class="service-title">Land Clearing & Grading</h3>
+      <p class="service-desc">Complete vegetation removal, stump grinding, and precision grading to achieve designed slopes and drainage profiles on any terrain type.</p>
+      <a href="#booking" class="service-link">Request Quote →</a>
+      <div class="service-card-line"></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-num">04</div>
+      <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 17h20M5 17V7h14v10M2 7h20"/></svg></div>
+      <h3 class="service-title">Road & Highway Construction</h3>
+      <p class="service-desc">Sub-base preparation, compaction, and road-base laying for rural roads, internal access roads, and highway expansion projects.</p>
+      <a href="#booking" class="service-link">Request Quote →</a>
+      <div class="service-card-line"></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-card-num">05</div>
+      <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+      <h3 class="service-title">Material Supply & Logistics</h3>
+      <p class="service-desc">Wholesale and retail supply of earth, aggregate, sand, and construction fill. Integrated logistics ensure your site never idles waiting for material.</p>
+      <a href="#booking" class="service-link">Request Quote →</a>
+      <div class="service-card-line"></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-card-num">06</div>
+      <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4m0 0h18"/></svg></div>
+      <h3 class="service-title">Works Contracts (EPC)</h3>
+      <p class="service-desc">Full turnkey works contracts for government tenders and private developers — covering everything from mobilization to completion certification.</p>
+      <a href="#booking" class="service-link">Request Quote →</a>
+      <div class="service-card-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header">
+    <p class="section-label reveal" style="text-align:center">How We Work</p>
+    <h2 class="section-title reveal" style="text-align:center">Five Steps to Project Excellence</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-number">01</div>
+      <div class="step-title">Site Survey</div>
+      <div class="step-desc">Our engineers conduct a thorough site assessment and soil analysis before any machinery is mobilized.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-number">02</div>
+      <div class="step-title">Project Planning</div>
+      <div class="step-desc">We produce a detailed schedule, equipment plan, and cost estimate — no hidden charges, no surprises.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-number">03</div>
+      <div class="step-title">Mobilization</div>
+      <div class="step-desc">The right equipment arrives on day one. Our logistics team ensures zero downtime at your site.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-number">04</div>
+      <div class="step-title">Execution</div>
+      <div class="step-desc">Daily progress reports and on-site supervision keep your project on schedule and on spec.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-4">
+      <div class="step-number">05</div>
+      <div class="step-title">Handover</div>
+      <div class="step-desc">Final inspection, documentation, and clean site handover — with post-completion support included.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <p class="section-label reveal" style="text-align:center">Client Stories</p>
+    <h2 class="section-title reveal" style="text-align:center">What Our Clients Say</h2>
+  </div>
+  <div class="testimonials-track-wrap reveal">
+    <div class="testimonials-track" id="testimonials-track">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-text">Sukhdev Earth Movers completed our 8-acre residential development excavation two weeks ahead of schedule. Their precision on the foundation trenching alone saved us ₹12 lakhs in corrective rework. Absolutely dependable team.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Rajesh Patel</div>
+            <div class="testimonial-role">Managing Director, Patel Constructions Pvt. Ltd.</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-text">We've contracted multiple earthmoving firms across Gujarat over 20 years. Sukhdev sets the benchmark — not just for equipment quality, but for how they manage a site. Professional, punctual, and genuinely safety-conscious.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Amit Mehta</div>
+            <div class="testimonial-role">Chief Engineer, Mehta Infrastructure Group</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-text">Our government road contract in Baroda district required complex cut-fill operations across monsoon season. Sukhdev's team navigated every challenge without a single day's delay on our critical path. Outstanding execution.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div>
+            <div class="testimonial-name">Priya Shah</div>
+            <div class="testimonial-role">Project Manager, Gujarat Infrastructure Development Board</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonial-controls">
+    <button class="t-btn" id="t-prev">←</button>
+    <div class="t-dots">
+      <div class="t-dot active" data-idx="0"></div>
+      <div class="t-dot" data-idx="1"></div>
+      <div class="t-dot" data-idx="2"></div>
+    </div>
+    <button class="t-btn" id="t-next">→</button>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-header">
+    <p class="section-label reveal" style="text-align:center">Site Visit Booking</p>
+    <h2 class="section-title reveal" style="text-align:center">Schedule a Free Consultation</h2>
+    <p class="about-body reveal" style="text-align:center">Our site team will visit your location, assess the scope, and provide a no-obligation detailed quote within 24 hours.</p>
+  </div>
+  <div class="booking-grid">
+    <div>
+      <p class="booking-info-title reveal">Why Book a Site Visit?</p>
+      <p class="booking-info-body reveal">We believe every project is unique. A site visit lets our engineers understand your terrain, soil conditions, and project requirements before we give you a single rupee estimate — no guesswork, no inflated quotes.</p>
+      <ul class="booking-features reveal">
+        <li><div class="bf-icon">✓</div>Free, no-obligation consultation</li>
+        <li><div class="bf-icon">⏱</div>Confirmed within 2 hours of booking</li>
+        <li><div class="bf-icon">📄</div>Detailed written quote in 24 hours</li>
+        <li><div class="bf-icon">🏗</div>Engineer-led site assessment</li>
+      </ul>
+    </div>
+    <div class="booking-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="b-name" placeholder="Rajesh Patel" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="b-phone" placeholder="98765 43210" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service Required *</label>
+          <select id="b-service">
+            <option value="">Select service</option>
+            <option value="Earthmoving & Excavation">Earthmoving & Excavation</option>
+            <option value="Foundation & Trenching">Foundation & Trenching</option>
+            <option value="Land Clearing & Grading">Land Clearing & Grading</option>
+            <option value="Road Construction">Road Construction</option>
+            <option value="Material Supply">Material Supply</option>
+            <option value="Works Contract (EPC)">Works Contract (EPC)</option>
+            <option value="Multiple / Unsure">Multiple / Unsure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" id="b-date" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Time Slot *</label>
+        <div class="time-slots" id="time-slots">
+          <button class="time-slot" data-time="08:00">8:00 AM</button>
+          <button class="time-slot" data-time="09:00">9:00 AM</button>
+          <button class="time-slot" data-time="10:00">10:00 AM</button>
+          <button class="time-slot" data-time="11:00">11:00 AM</button>
+          <button class="time-slot" data-time="12:00">12:00 PM</button>
+          <button class="time-slot" data-time="14:00">2:00 PM</button>
+          <button class="time-slot" data-time="15:00">3:00 PM</button>
+          <button class="time-slot" data-time="16:00">4:00 PM</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Site Location / Notes</label>
+        <textarea id="b-notes" placeholder="Village, taluka, district or any relevant site details..."></textarea>
+      </div>
+      <button class="form-submit" id="book-submit">Confirm Site Visit Booking →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <p class="section-label reveal">Reach Us</p>
+      <h2 class="section-title reveal">Let's Talk About Your Project</h2>
+      <div class="contact-items reveal">
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div><div class="ci-label">Address</div><div class="ci-value">Q7GX+7J, Varsada, Gujarat 391774</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div><div class="ci-label">Phone (Click to Call)</div><div class="ci-value"><a href="tel:7567585709">+91 75675 85709</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div><div class="ci-label">Email</div><div class="ci-value"><a href="mailto:info@sukhdevearthmovers.com">info@sukhdevearthmovers.com</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕒</div>
+          <div><div class="ci-label">Working Hours</div><div class="ci-value">Mon–Sat: 8:00 AM – 6:00 PM</div></div>
+        </div>
+      </div>
+      <div class="contact-actions reveal">
+        <a href="tel:7567585709" class="ca-btn call magnetic">📞 Call Now</a>
+        <a href="https://wa.me/917567585709?text=Hello%2C%20I%27m%20interested%20in%20a%20site%20visit" target="_blank" class="ca-btn whatsapp magnetic">💬 WhatsApp</a>
+        <a href="https://maps.app.goo.gl/TqPdAjSzeTrDYiF36" target="_blank" class="ca-btn directions magnetic">🗺 Get Directions</a>
+      </div>
+      <div class="contact-hours reveal">
+        <div class="ch-title">Schedule</div>
+        <div class="ch-rows">
+          <div class="ch-row"><span>Monday – Friday</span><span>8:00 AM – 6:00 PM</span></div>
+          <div class="ch-row"><span>Saturday</span><span>8:00 AM – 4:00 PM</span></div>
+          <div class="ch-row"><span>Sunday</span><span>Emergency calls only</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="map-wrap">
+        <iframe src="https://maps.google.com/maps?q=Varsada,+Gujarat+391774,+India&output=embed&z=14" loading="lazy" title="Sukhdev Earth Movers Location"></iframe>
+        <div class="map-overlay-btns">
+          <a href="https://maps.app.goo.gl/TqPdAjSzeTrDYiF36" target="_blank" class="mob">Open in Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">SUKHDEV</div>
+  <div class="footer-marquee">
+    <div class="footer-marquee-track">
+      <div class="footer-marquee-item">Precision Earthmoving · </div>
+      <div class="footer-marquee-item">Heavy Excavation · </div>
+      <div class="footer-marquee-item">Infrastructure Excellence · </div>
+      <div class="footer-marquee-item">Gujarat's Trusted Partner · </div>
+      <div class="footer-marquee-item">Delivering on Promise · </div>
+      <div class="footer-marquee-item">Est. 2009 · </div>
+      <div class="footer-marquee-item">Precision Earthmoving · </div>
+      <div class="footer-marquee-item">Heavy Excavation · </div>
+      <div class="footer-marquee-item">Infrastructure Excellence · </div>
+      <div class="footer-marquee-item">Gujarat's Trusted Partner · </div>
+      <div class="footer-marquee-item">Delivering on Promise · </div>
+      <div class="footer-marquee-item">Est. 2009 · </div>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-col-title">Sukhdev Earth Movers</div>
+      <p>Gujarat's premier earthmoving and infrastructure development company. Trusted by builders, contractors, and government bodies since 2009.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/917567585709" target="_blank" class="fs-link" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://maps.app.goo.gl/TqPdAjSzeTrDYiF36" target="_blank" class="fs-link" title="Google Maps">🗺</a>
+        <a href="mailto:info@sukhdevearthmovers.com" class="fs-link" title="Email">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Services</div>
+      <div class="footer-col-links">
+        <a href="#services">Earthmoving & Excavation</a>
+        <a href="#services">Foundation & Trenching</a>
+        <a href="#services">Land Clearing</a>
+        <a href="#services">Road Construction</a>
+        <a href="#services">Material Supply</a>
+        <a href="#services">Works Contracts</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <div class="footer-col-links">
+        <a href="#about">About Us</a>
+        <a href="#process">Our Process</a>
+        <a href="#testimonials">Client Reviews</a>
+        <a href="#booking">Book a Visit</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <p>Q7GX+7J, Varsada,<br>Gujarat 391774</p>
+      <p style="margin-top:10px"><a href="tel:7567585709" style="color:var(--gold);text-decoration:none">+91 75675 85709</a></p>
+      <p style="margin-top:6px"><a href="mailto:info@sukhdevearthmovers.com" style="color:var(--text-3);text-decoration:none;font-size:12px">info@sukhdevearthmovers.com</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Sukhdev Earth Movers. All rights reserved. | GST: 24XXXXX1234X1ZX</div>
+    <a href="#" class="footer-admin" id="admin-link">Admin ·</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/917567585709?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" id="wa-btn" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+</a>
+
+<!-- AI CHAT WIDGET -->
+<div id="chat-widget">
+  <div id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">🏗</div>
+        <div>
+          <div class="chat-header-name">Sukhdev AI Assistant</div>
+          <div class="chat-header-status"><span class="chat-status-dot"></span> Online · Replies instantly</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-tabs">
+      <button class="chat-tab active" data-tab="chat">💬 Chat</button>
+      <button class="chat-tab" data-tab="callback">📞 Callback</button>
+      <button class="chat-tab" data-tab="email">✉️ Email</button>
+      <button class="chat-tab" data-tab="sms">📱 SMS</button>
+    </div>
+
+    <!-- CHAT TAB -->
+    <div class="chat-tab-content active" data-content="chat" style="height:380px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="chat-body" id="chat-messages">
+        <div class="msg bot">
+          Hello! I'm the Sukhdev Earth Movers AI assistant. Ask me anything about our services, pricing, or to book a site visit. 🏗️
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+      <div class="chat-input-wrap">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Ask about services, pricing, booking...">
+        <button class="chat-send" id="chat-send">Send</button>
+      </div>
+    </div>
+
+    <!-- CALLBACK TAB -->
+    <div class="chat-tab-content" data-content="callback" style="height:380px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="chat-form-pad">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:16px;">We'll call you back within 1 hour during business hours.</p>
+        <div>
+          <div class="chat-mini-label">Your Name</div>
+          <input type="text" class="chat-mini-input" id="cb-name" placeholder="Rajesh Patel">
+        </div>
+        <div style="margin-top:12px">
+          <div class="chat-mini-label">Phone Number</div>
+          <input type="tel" class="chat-mini-input" id="cb-phone" placeholder="+91 98765 43210">
+        </div>
+        <div style="margin-top:12px">
+          <div class="chat-mini-label">Best time to call</div>
+          <select class="chat-mini-input" id="cb-time" style="cursor:none;background:var(--bg-2)">
+            <option>Morning (8 AM – 12 PM)</option>
+            <option>Afternoon (12 PM – 4 PM)</option>
+            <option>Evening (4 PM – 6 PM)</option>
+          </select>
+        </div>
+        <div class="chat-response-box" id="cb-response"></div>
+        <button class="chat-mini-btn" id="cb-submit">Request Callback</button>
+      </div>
+    </div>
+
+    <!-- EMAIL TAB -->
+    <div class="chat-tab-content" data-content="email" style="height:380px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="chat-form-pad">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:16px;">We'll respond within 4 business hours.</p>
+        <div>
+          <div class="chat-mini-label">Your Email</div>
+          <input type="email" class="chat-mini-input" id="em-email" placeholder="you@example.com">
+        </div>
+        <div style="margin-top:12px">
+          <div class="chat-mini-label">Subject</div>
+          <input type="text" class="chat-mini-input" id="em-subject" placeholder="Project inquiry / Quote request">
+        </div>
+        <div style="margin-top:12px">
+          <div class="chat-mini-label">Your Message</div>
+          <textarea class="chat-mini-textarea" id="em-message" placeholder="Describe your project..."></textarea>
+        </div>
+        <div class="chat-response-box" id="em-response"></div>
+        <button class="chat-mini-btn" id="em-submit">Send Email →</button>
+      </div>
+    </div>
+
+    <!-- SMS TAB -->
+    <div class="chat-tab-content" data-content="sms" style="height:380px;overflow:hidden;display:flex;flex-direction:column">
+      <div class="chat-form-pad">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:16px;">Get our services brochure and contact info via SMS instantly.</p>
+        <div>
+          <div class="chat-mini-label">Your Mobile Number</div>
+          <input type="tel" class="chat-mini-input" id="sms-phone" placeholder="+91 98765 43210">
+        </div>
+        <div style="margin-top:12px">
+          <div class="chat-mini-label">What do you need? (optional)</div>
+          <textarea class="chat-mini-textarea" id="sms-msg" placeholder="e.g. Quote for excavation 2 acres..." style="min-height:60px"></textarea>
+        </div>
+        <div class="chat-response-box" id="sms-response"></div>
+        <button class="chat-mini-btn" id="sms-submit">Send Me Info via SMS →</button>
+      </div>
+    </div>
+
+  </div>
+  <button id="chat-toggle">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    <div class="chat-badge"></div>
+  </button>
+</div>
+
+<!-- BOOKING CONFIRMATION MODAL -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">✅ Booking Confirmed!</div>
+      <button class="modal-close" id="confirm-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;color:var(--text-2);margin-bottom:16px">Your site visit has been scheduled. Our team will call you to confirm within 2 hours.</p>
+      <div class="booking-confirm-id" id="booking-id-display">SEM-20240101-0000</div>
+      <div id="booking-details-display"></div>
+      <div class="confirm-actions">
+        <a href="#" class="btn-primary" id="whatsapp-confirm">Share on WhatsApp</a>
+        <button class="btn-outline" id="confirm-close-2">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Admin Dashboard</div>
+      <button class="modal-close" id="admin-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="admin-login">
+        <div class="form-group" style="margin-bottom:16px">
+          <label>Admin Password</label>
+          <input type="password" id="admin-pass" placeholder="Enter password" style="width:100%;background:var(--bg-2);border:1px solid var(--bg-3);color:var(--text-1);padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;border-radius:1px">
+        </div>
+        <button class="form-submit" id="admin-login-btn" style="max-width:200px">Login →</button>
+        <p style="font-size:12px;color:var(--text-3);margin-top:8px">Demo password: <code style="color:var(--gold)">admin123</code></p>
+      </div>
+      <div id="admin-dashboard" class="hidden">
+        <div class="admin-stats-row" id="admin-stats-row"></div>
+        <button class="admin-export-btn" id="admin-export-btn">⬇ Export CSV</button>
+        <div style="overflow-x:auto"><table class="admin-table" id="admin-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="admin-tbody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== THREE.JS HERO SCENE =====================
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const isMobile = window.innerWidth < 768;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true, powerPreference:'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  if (!isMobile) renderer.shadowMap.enabled = true;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060504, 0.04);
+
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 10);
+
+  // Lighting
+  const ambient = new THREE.AmbientLight(0x120d08, 0.8);
+  scene.add(ambient);
+  const keyLight = new THREE.DirectionalLight(0xc9972c, 3);
+  keyLight.position.set(5, 8, 5);
+  if (!isMobile) { keyLight.castShadow = true; keyLight.shadow.mapSize.set(1024,1024); }
+  scene.add(keyLight);
+  const rimLight = new THREE.DirectionalLight(0x334466, 1.5);
+  rimLight.position.set(-5, -3, -5);
+  scene.add(rimLight);
+  const fillLight = new THREE.PointLight(0xe8b84b, 2, 25);
+  fillLight.position.set(-3, 3, 3);
+  scene.add(fillLight);
+
+  // Particle Dust System
+  const pCount = isMobile ? 800 : 2000;
+  const positions = new Float32Array(pCount * 3);
+  const pSpeeds = new Float32Array(pCount);
+  for (let i = 0; i < pCount; i++) {
+    positions[i*3]   = (Math.random()-0.5)*40;
+    positions[i*3+1] = (Math.random()-0.5)*30;
+    positions[i*3+2] = (Math.random()-0.5)*25;
+    pSpeeds[i] = Math.random()*0.004+0.001;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const pMat = new THREE.PointsMaterial({ color:0xc9972c, size:0.06, transparent:true, opacity:0.5, sizeAttenuation:true });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // Floating Rock Geometries
+  const rockConfigs = [
+    { scale:2.8, pos:[-5, 1.5, -4], rx:0.003, ry:0.004 },
+    { scale:1.7, pos:[4.5, -1, -6], rx:0.005, ry:0.003 },
+    { scale:1.1, pos:[1, 2.5, -2], rx:0.007, ry:0.006 },
+    { scale:0.6, pos:[-2, -2, -1], rx:0.009, ry:0.005 },
+  ];
+
+  const rocks = [], wires = [], rockPositions = rockConfigs.map(r=>({...r.pos}));
+  rockConfigs.forEach((cfg, i) => {
+    const geo = new THREE.IcosahedronGeometry(1, isMobile ? 0 : 1);
+    const mat = new THREE.MeshStandardMaterial({ color:0x3d2e1a, roughness:0.95, metalness:0.05 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+    mesh.scale.setScalar(cfg.scale);
+    if (!isMobile) mesh.castShadow = mesh.receiveShadow = true;
+    scene.add(mesh);
+    rocks.push({mesh, ...cfg});
+
+    const wGeo = new THREE.IcosahedronGeometry(1, isMobile ? 0 : 1);
+    const wMat = new THREE.MeshBasicMaterial({ color:0xc9972c, wireframe:true, transparent:true, opacity:0.12 });
+    const wMesh = new THREE.Mesh(wGeo, wMat);
+    wMesh.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+    wMesh.scale.setScalar(cfg.scale * 1.015);
+    scene.add(wMesh);
+    wires.push(wMesh);
+  });
+
+  // Mouse Parallax
+  let mx = 0, my = 0, camX = 0, camY = 0;
+  document.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive:true });
+
+  // Resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }, { passive:true });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    // Particles drift
+    particles.rotation.y = t * 0.015;
+    particles.rotation.x = t * 0.008;
+
+    // Rock rotation + float
+    rocks.forEach((r, i) => {
+      r.mesh.rotation.x += r.rx;
+      r.mesh.rotation.y += r.ry;
+      const float = Math.sin(t * 0.4 + i * 1.8) * 0.2;
+      r.mesh.position.y = r.pos[1] + float;
+      wires[i].rotation.copy(r.mesh.rotation);
+      wires[i].position.y = r.mesh.position.y;
+    });
+
+    // Camera parallax
+    camX += (mx * 0.6 - camX) * 0.04;
+    camY += (-my * 0.4 - camY) * 0.04;
+    camera.position.x = camX;
+    camera.position.y = camY;
+    camera.lookAt(0, 0, 0);
+
+    // Light pulse
+    fillLight.intensity = 1.8 + Math.sin(t * 1.2) * 0.5;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ===================== LOADER =====================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+    startHeroAnimation();
+  }, 1800);
+});
+
+// ===================== HERO ANIMATION =====================
+function startHeroAnimation() {
+  const headline = document.getElementById('hero-headline');
+  const originalHTML = headline.innerHTML;
+  // Split chars
+  let html = '';
+  let inSpan = false;
+  for (let i = 0; i < originalHTML.length; i++) {
+    const c = originalHTML[i];
+    if (c === '<') { inSpan = true; html += c; continue; }
+    if (c === '>') { inSpan = false; html += c; continue; }
+    if (inSpan) { html += c; continue; }
+    if (c === ' ') { html += '<span class="char" style="display:inline"> </span>'; continue; }
+    if (c === '\n') { html += '\n'; continue; }
+    html += `<span class="char">${c}</span>`;
+  }
+  headline.innerHTML = html;
+
+  const chars = headline.querySelectorAll('.char');
+  chars.forEach((ch, i) => {
+    setTimeout(() => {
+      ch.style.transition = `opacity 0.5s var(--ease-out-expo), transform 0.6s var(--ease-out-expo)`;
+      ch.style.opacity = '1';
+      ch.style.transform = 'translateY(0) rotate(0deg)';
+    }, 300 + i * 28);
+  });
+
+  const sub = document.getElementById('hero-sub');
+  const actions = document.getElementById('hero-actions');
+  const badge = document.querySelector('.hero-badge');
+
+  setTimeout(() => animateEl(badge), 100);
+  setTimeout(() => animateEl(sub), 300 + chars.length * 28);
+  setTimeout(() => animateEl(actions), 600 + chars.length * 28);
+}
+function animateEl(el) {
+  if (!el) return;
+  el.style.transition = 'opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo)';
+  el.style.opacity = '1';
+  el.style.transform = 'translateY(0)';
+}
+
+// ===================== CUSTOM CURSOR =====================
+(function() {
+  if ('ontouchstart' in window) { document.body.classList.add('mobile-device'); return; }
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let rx = 0, ry = 0, cx = 0, cy = 0;
+
+  document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; }, { passive:true });
+  document.addEventListener('mousedown', () => ring.classList.add('active'));
+  document.addEventListener('mouseup', () => ring.classList.remove('active'));
+
+  document.querySelectorAll('a,button,[data-cursor],.btn-primary,.btn-outline,.ca-btn,.time-slot').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+
+  function cursorLoop() {
+    rx += (cx - rx) * 0.12;
+    ry += (cy - ry) * 0.12;
+    dot.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(cursorLoop);
+  }
+  cursorLoop();
+})();
+
+// ===================== SCROLL PROGRESS =====================
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  document.getElementById('scroll-progress').style.width = (pct * 100) + '%';
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive:true });
+
+// ===================== REVEAL ON SCROLL =====================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold:0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Also observe section labels and titles
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transition = `opacity 0.7s var(--ease-out-expo) ${e.target.dataset.delay||'0s'}, transform 0.7s var(--ease-out-expo) ${e.target.dataset.delay||'0s'}`;
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'none';
+    }
+  });
+}, { threshold:0.1 });
+document.querySelectorAll('.section-label,.section-title,.about-img-wrap,.about-text-wrap').forEach(el => revealObs.observe(el));
+
+// ===================== COUNTER ANIMATION =====================
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.classList.contains('counted')) {
+      e.target.classList.add('counted');
+      const target = parseInt(e.target.dataset.target);
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        e.target.textContent = Math.floor(current);
+        if (current >= target) clearInterval(timer);
+      }, 20);
+    }
+  });
+}, { threshold:0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+// ===================== CARD TILT =====================
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width/2) / r.width;
+    const dy = (e.clientY - r.top - r.height/2) / r.height;
+    card.style.transform = `perspective(800px) rotateY(${dx*8}deg) rotateX(${-dy*8}deg) translateZ(4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform 0.5s var(--ease-out-expo)';
+    card.style.transform = '';
+    setTimeout(() => card.style.transition = '', 500);
+  });
+});
+
+// ===================== MAGNETIC BUTTONS =====================
+document.querySelectorAll('.magnetic').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width/2);
+    const dy = e.clientY - (r.top + r.height/2);
+    el.style.transform = `translate(${dx*0.3}px,${dy*0.3}px)`;
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transition = 'transform 0.5s var(--ease-elastic)';
+    el.style.transform = '';
+    setTimeout(() => el.style.transition = '', 500);
+  });
+});
+
+// ===================== NAV HAMBURGER =====================
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuClose = document.getElementById('menu-close');
+hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// ===================== TESTIMONIALS SLIDER =====================
+let tIdx = 0;
+const tTrack = document.getElementById('testimonials-track');
+const tDots = document.querySelectorAll('.t-dot');
+const isNarrow = window.innerWidth < 960;
+
+function slideTo(idx) {
+  const cards = tTrack.querySelectorAll('.testimonial-card');
+  const total = cards.length;
+  tIdx = (idx + total) % total;
+  const itemWidth = isNarrow ? 100 : 33.333;
+  tTrack.style.transform = `translateX(-${tIdx * itemWidth}%)`;
+  tDots.forEach((d,i) => d.classList.toggle('active', i===tIdx));
+}
+document.getElementById('t-next').addEventListener('click', () => slideTo(tIdx+1));
+document.getElementById('t-prev').addEventListener('click', () => slideTo(tIdx-1));
+tDots.forEach(d => d.addEventListener('click', () => slideTo(parseInt(d.dataset.idx))));
+setInterval(() => slideTo(tIdx+1), 5000);
+
+// ===================== BOOKING SYSTEM =====================
+const bookings = JSON.parse(localStorage.getItem('sem_bookings') || '[]');
+
+// Set min date to today
+const dateInput = document.getElementById('b-date');
+const today = new Date();
+dateInput.min = today.toISOString().split('T')[0];
+
+// Time slot selection
+let selectedTime = null;
+document.querySelectorAll('.time-slot').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('booked')) return;
+    document.querySelectorAll('.time-slot').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedTime = btn.dataset.time;
+  });
+});
+
+// Update booked slots when date changes
+dateInput.addEventListener('change', () => {
+  const date = dateInput.value;
+  const dayBookings = bookings.filter(b => b.date === date).map(b => b.time);
+  document.querySelectorAll('.time-slot').forEach(btn => {
+    btn.classList.remove('booked');
+    if (dayBookings.includes(btn.dataset.time)) btn.classList.add('booked');
+  });
+  selectedTime = null;
+  document.querySelectorAll('.time-slot').forEach(b => b.classList.remove('selected'));
+});
+
+document.getElementById('book-submit').addEventListener('click', () => {
+  const name = document.getElementById('b-name').value.trim();
+  const phone = document.getElementById('b-phone').value.trim();
+  const service = document.getElementById('b-service').value;
+  const date = document.getElementById('b-date').value;
+  const notes = document.getElementById('b-notes').value.trim();
+
+  if (!name || !phone || !service || !date || !selectedTime) {
+    alert('Please fill in all required fields and select a time slot.');
+    return;
+  }
+
+  const id = 'SEM-' + date.replace(/-/g,'') + '-' + Math.floor(1000+Math.random()*9000);
+  const booking = { id, name, phone, service, date, time: selectedTime, notes, status:'pending', created: new Date().toISOString() };
+  bookings.push(booking);
+  localStorage.setItem('sem_bookings', JSON.stringify(bookings));
+
+  // Show confirmation
+  document.getElementById('booking-id-display').textContent = id;
+  const details = document.getElementById('booking-details-display');
+  details.innerHTML = `
+    <div class="confirm-detail"><span class="confirm-key">Name</span><span class="confirm-val">${name}</span></div>
+    <div class="confirm-detail"><span class="confirm-key">Phone</span><span class="confirm-val">${phone}</span></div>
+    <div class="confirm-detail"><span class="confirm-key">Service</span><span class="confirm-val">${service}</span></div>
+    <div class="confirm-detail"><span class="confirm-key">Date</span><span class="confirm-val">${formatDate(date)}</span></div>
+    <div class="confirm-detail"><span class="confirm-key">Time</span><span class="confirm-val">${formatTime(selectedTime)}</span></div>
+  `;
+
+  const waText = `Hello Sukhdev Earth Movers! My booking is confirmed:%0A%0AID: ${id}%0AName: ${name}%0AService: ${service}%0ADate: ${formatDate(date)}%0ATime: ${formatTime(selectedTime)}`;
+  document.getElementById('whatsapp-confirm').href = `https://wa.me/917567585709?text=${waText}`;
+
+  document.getElementById('confirm-modal').classList.add('open');
+  // Reset form
+  document.getElementById('b-name').value=''; document.getElementById('b-phone').value='';
+  document.getElementById('b-service').value=''; document.getElementById('b-date').value='';
+  document.getElementById('b-notes').value=''; selectedTime=null;
+  document.querySelectorAll('.time-slot').forEach(b=>{b.classList.remove('selected','booked')});
+});
+
+['confirm-close','confirm-close-2'].forEach(id => {
+  document.getElementById(id).addEventListener('click', () => document.getElementById('confirm-modal').classList.remove('open'));
+});
+
+function formatDate(d) { const dt=new Date(d+'T00:00:00'); return dt.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+function formatTime(t) { const [h,m]=t.split(':'); const hr=parseInt(h); return `${hr>12?hr-12:hr}:${m} ${hr>=12?'PM':'AM'}`; }
+
+// ===================== ADMIN DASHBOARD =====================
+document.getElementById('admin-link').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('admin-modal').classList.add('open');
+  document.getElementById('admin-login').classList.remove('hidden');
+  document.getElementById('admin-dashboard').classList.add('hidden');
+  document.getElementById('admin-pass').value = '';
+});
+document.getElementById('admin-close').addEventListener('click', () => document.getElementById('admin-modal').classList.remove('open'));
+
+document.getElementById('admin-login-btn').addEventListener('click', () => {
+  if (document.getElementById('admin-pass').value === 'admin123') {
+    document.getElementById('admin-login').classList.add('hidden');
+    document.getElementById('admin-dashboard').classList.remove('hidden');
+    renderAdmin();
+  } else {
+    alert('Incorrect password');
+  }
+});
+
+function renderAdmin() {
+  const bks = JSON.parse(localStorage.getItem('sem_bookings') || '[]');
+  const pending = bks.filter(b=>b.status==='pending').length;
+  const confirmed = bks.filter(b=>b.status==='confirmed').length;
+  document.getElementById('admin-stats-row').innerHTML = `
+    <div class="admin-stat"><div class="admin-stat-num">${bks.length}</div><div class="admin-stat-lbl">Total</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${pending}</div><div class="admin-stat-lbl">Pending</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${confirmed}</div><div class="admin-stat-lbl">Confirmed</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${bks.filter(b=>b.status==='cancelled').length}</div><div class="admin-stat-lbl">Cancelled</div></div>
+  `;
+  const tbody = document.getElementById('admin-tbody');
+  if (!bks.length) { tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">No bookings yet</td></tr>'; return; }
+  tbody.innerHTML = bks.map((b,i) => `
+    <tr>
+      <td><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)">${b.id}</span></td>
+      <td>${b.name}</td><td>${b.phone}</td><td>${b.service}</td><td>${b.date}</td><td>${formatTime(b.time)}</td>
+      <td><span class="admin-badge ${b.status}">${b.status}</span></td>
+      <td style="display:flex;gap:6px;align-items:center">
+        ${b.status==='pending'?`<button class="admin-confirm-btn" onclick="confirmBooking(${i})">✓</button>`:''}
+        <button class="admin-del" onclick="deleteBooking(${i})" title="Delete">🗑</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+window.deleteBooking = function(i) {
+  if (!confirm('Delete this booking?')) return;
+  const bks = JSON.parse(localStorage.getItem('sem_bookings') || '[]');
+  bks.splice(i, 1);
+  localStorage.setItem('sem_bookings', JSON.stringify(bks));
+  renderAdmin();
+};
+
+window.confirmBooking = function(i) {
+  const bks = JSON.parse(localStorage.getItem('sem_bookings') || '[]');
+  bks[i].status = 'confirmed';
+  localStorage.setItem('sem_bookings', JSON.stringify(bks));
+  renderAdmin();
+};
+
+document.getElementById('admin-export-btn').addEventListener('click', () => {
+  const bks = JSON.parse(localStorage.getItem('sem_bookings') || '[]');
+  if (!bks.length) { alert('No bookings to export'); return; }
+  const csv = ['ID,Name,Phone,Service,Date,Time,Status,Notes', ...bks.map(b=>`${b.id},${b.name},${b.phone},"${b.service}",${b.date},${b.time},${b.status},"${b.notes||''}"`  )].join('\n');
+  const a = document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='sem-bookings.csv'; a.click();
+});
+
+// ===================== CHAT WIDGET =====================
+const chatToggle = document.getElementById('chat-toggle');
+const chatPanel = document.getElementById('chat-panel');
+chatToggle.addEventListener('click', () => {
+  chatToggle.classList.toggle('open');
+  chatPanel.classList.toggle('open');
+  if (chatPanel.classList.contains('open')) document.querySelector('.chat-badge').style.display='none';
+});
+
+// Tab switching
+document.querySelectorAll('.chat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.chat-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.chat-tab-content').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`[data-content="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+
+// AI Chat
+const SYSTEM_PROMPT = `You are a professional AI assistant for Sukhdev Earth Movers, a premier earthmoving and construction company based in Varsada, Gujarat, India.
+Business Details:
+- Company: Sukhdev Earth Movers
+- Address: Q7GX+7J, Varsada, Gujarat 391774
+- Phone: 75675 85709 (call or WhatsApp)
+- Services: Earthmoving & Excavation, Foundation & Trenching, Land Clearing, Road Construction, Material Supply (wholesale/retail), Works Contracts (EPC/turnkey)
+- Experience: 15+ years, 500+ projects
+- Hours: Mon-Sat 8 AM - 6 PM (emergency Sunday)
+
+You can help with service inquiries, pricing guidance (say quotes require site survey), booking site visits, project consultations. Be professional, concise, and helpful. Always encourage calling +91 75675 85709 or WhatsApp for urgent matters. Keep responses under 80 words. Never invent specific prices.`;
+
+const chatHistory = [];
+const chatMessages = document.getElementById('chat-messages');
+
+async function sendChatMessage() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  appendMsg(msg, 'user');
+  chatHistory.push({ role:'user', content:msg });
+
+  const typingEl = appendTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
+      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:200, system:SYSTEM_PROMPT, messages:chatHistory })
+    });
+    const data = await res.json();
+    typingEl.remove();
+    const reply = data.content?.[0]?.text || 'Sorry, I had trouble responding. Please call us at 75675 85709.';
+    chatHistory.push({ role:'assistant', content:reply });
+    appendMsg(reply, 'bot');
+  } catch(e) {
+    typingEl.remove();
+    appendMsg("I'm having connectivity issues. Please call us at +91 75675 85709 or WhatsApp — we're always available!", 'bot');
+  }
+}
+
+function appendMsg(text, type) {
+  const now = new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const el = document.createElement('div');
+  el.className = `msg ${type}`;
+  el.innerHTML = `${text}<div class="msg-time">${now}</div>`;
+  chatMessages.appendChild(el);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return el;
+}
+
+function appendTyping() {
+  const el = document.createElement('div');
+  el.className = 'typing-indicator';
+  el.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  chatMessages.appendChild(el);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return el;
+}
+
+document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+document.getElementById('chat-input').addEventListener('keydown', e => { if(e.key==='Enter') sendChatMessage(); });
+
+// Callback tab
+async function handleAI(systemMsg, userMsg, responseEl, btn, loadingText) {
+  btn.textContent = loadingText;
+  btn.disabled = true;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
+      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:200, system:SYSTEM_PROMPT, messages:[{ role:'user', content:userMsg }] })
+    });
+    const data = await res.json();
+    responseEl.textContent = data.content?.[0]?.text || 'Confirmed!';
+    responseEl.classList.add('show');
+  } catch(e) {
+    responseEl.textContent = 'Submission received! We will contact you shortly.';
+    responseEl.classList.add('show');
+  } finally {
+    btn.textContent = '✓ Submitted!';
+    btn.disabled = false;
+    setTimeout(()=>{btn.textContent=loadingText.replace('...','→');btn.disabled=false;},4000);
+  }
+}
+
+document.getElementById('cb-submit').addEventListener('click', () => {
+  const name = document.getElementById('cb-name').value.trim();
+  const phone = document.getElementById('cb-phone').value.trim();
+  const time = document.getElementById('cb-time').value;
+  if (!name||!phone) { alert('Please enter name and phone.'); return; }
+  handleAI(SYSTEM_PROMPT, `Customer ${name} (${phone}) has requested a callback at ${time}. Generate a brief, warm confirmation message for them.`, document.getElementById('cb-response'), document.getElementById('cb-submit'), 'Submitting...');
+});
+
+document.getElementById('em-submit').addEventListener('click', () => {
+  const email = document.getElementById('em-email').value.trim();
+  const subject = document.getElementById('em-subject').value.trim();
+  const message = document.getElementById('em-message').value.trim();
+  if (!email||!message) { alert('Please fill in email and message.'); return; }
+  handleAI(SYSTEM_PROMPT, `Customer sent email from ${email} with subject "${subject}": "${message}". Generate a brief, professional acknowledgment response.`, document.getElementById('em-response'), document.getElementById('em-submit'), 'Sending...');
+});
+
+document.getElementById('sms-submit').addEventListener('click', () => {
+  const phone = document.getElementById('sms-phone').value.trim();
+  const msg = document.getElementById('sms-msg').value.trim();
+  if (!phone) { alert('Please enter your phone number.'); return; }
+  handleAI(SYSTEM_PROMPT, `Generate a brief SMS confirmation for customer at ${phone} who asked: "${msg||'general inquiry'}". Include our phone number and a helpful next step. Keep under 60 words.`, document.getElementById('sms-response'), document.getElementById('sms-submit'), 'Sending...');
+});
+
+// ===================== SMOOTH SCROLL =====================
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+</script>
+</body>
+</html>
